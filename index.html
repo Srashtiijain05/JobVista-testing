@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobVista - Your Future Starts Here</title>
+    <meta name="description" content="Find the best jobs around the world with JobVista">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Phosphor Icons for modern iconography -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="app.navigate('home')">
+                <i class="ph-fill ph-briefcase"></i>
+                Job<span>Vista</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" onclick="app.navigate('home')">Home</a>
+                <a href="#" onclick="app.navigate('jobs')">Find Jobs</a>
+                <a href="#">Companies</a>
+            </div>
+            <div class="nav-actions" id="theme-action" style="margin-right: auto; padding-left: 2rem;">
+                <button class="btn btn-text" id="theme-toggle" onclick="app.toggleTheme()"
+                    style="font-size: 1.5rem; padding: 0.5rem;" title="Toggle Dark/Light Mode">
+                    <i class="ph ph-moon" id="theme-icon"></i>
+                </button>
+            </div>
+            <div class="nav-actions" id="auth-actions">
+                <button class="btn btn-outline" onclick="app.openModal('login-modal')">Log In</button>
+                <button class="btn btn-primary" onclick="app.openModal('register-modal')">Sign Up</button>
+                <button class="btn btn-employer" onclick="app.openModal('employer-login-modal')">Post a Job</button>
+            </div>
+            <div class="nav-actions hidden" id="user-actions">
+                <span id="user-greeting" class="user-greeting">Hi, User!</span>
+                <button class="btn btn-outline" id="dashboard-btn"
+                    onclick="app.navigateToDashboard()">Dashboard</button>
+                <button class="btn btn-text" onclick="app.logout()">Log Out</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main id="main-content">
+
+        <!-- HOME VIEW -->
+        <section id="home-view" class="view active">
+            <!-- Hero Section -->
+            <header class="hero">
+                <div class="hero-content">
+                    <span class="badge">Over 10,000+ Active Jobs</span>
+                    <h1>Find the job that fits your life</h1>
+                    <p>Discover opportunities from top companies around the world. Your next big career move is just a
+                        search away.</p>
+
+                    <div class="search-bar">
+                        <div class="search-input">
+                            <i class="ph ph-magnifying-glass"></i>
+                            <input type="text" id="hero-search-title" placeholder="Job title, keywords, or company">
+                        </div>
+                        <div class="divider"></div>
+                        <div class="search-input">
+                            <i class="ph ph-map-pin"></i>
+                            <input type="text" id="hero-search-location" placeholder="Location">
+                        </div>
+                        <button class="btn btn-primary btn-large" onclick="app.performSearch()">Search Jobs</button>
+                    </div>
+
+                    <div class="popular-searches">
+                        <span>Popular:</span>
+                        <a href="#">UI Designer</a>
+                        <a href="#">Web Developer</a>
+                        <a href="#">Product Manager</a>
+                        <a href="#">Data Scientist</a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Featured Jobs Section -->
+            <section class="section featured-jobs-section">
+                <div class="section-header">
+                    <h2>Featured Jobs</h2>
+                    <a href="#" onclick="app.navigate('jobs')" class="link-primary">View all jobs <i
+                            class="ph ph-arrow-right"></i></a>
+                </div>
+                <div class="jobs-grid" id="featured-jobs-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+        </section>
+
+        <!-- JOBS VIEW -->
+        <section id="jobs-view" class="view hidden">
+            <div class="page-header">
+                <h1>Find Your Next Role</h1>
+                <p>Browse thousands of job openings and apply directly</p>
+            </div>
+
+            <div class="jobs-layout">
+                <!-- Filters Sidebar -->
+                <aside class="filters-sidebar">
+                    <div class="filter-group">
+                        <h3>Search</h3>
+                        <div class="input-icon">
+                            <i class="ph ph-magnifying-glass"></i>
+                            <input type="text" id="filter-keyword" placeholder="Job title or keyword"
+                                oninput="app.filterJobs()">
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <h3>Location</h3>
+                        <div class="input-icon">
+                            <i class="ph ph-map-pin"></i>
+                            <input type="text" id="filter-location" placeholder="City, state, or remote"
+                                oninput="app.filterJobs()">
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <h3>Job Type</h3>
+                        <label class="checkbox-label"><input type="checkbox" value="Full-time" class="type-filter"
+                                onchange="app.filterJobs()"> Full-time</label>
+                        <label class="checkbox-label"><input type="checkbox" value="Part-time" class="type-filter"
+                                onchange="app.filterJobs()"> Part-time</label>
+                        <label class="checkbox-label"><input type="checkbox" value="Contract" class="type-filter"
+                                onchange="app.filterJobs()"> Contract</label>
+                        <label class="checkbox-label"><input type="checkbox" value="Remote" class="type-filter"
+                                onchange="app.filterJobs()"> Remote</label>
+                    </div>
+                    <div class="filter-group">
+                        <h3>Experience Level</h3>
+                        <label class="checkbox-label"><input type="checkbox" value="Entry Level" class="exp-filter"
+                                onchange="app.filterJobs()"> Entry Level</label>
+                        <label class="checkbox-label"><input type="checkbox" value="Mid Level" class="exp-filter"
+                                onchange="app.filterJobs()"> Mid Level</label>
+                        <label class="checkbox-label"><input type="checkbox" value="Senior Level" class="exp-filter"
+                                onchange="app.filterJobs()"> Senior Level</label>
+                    </div>
+                </aside>
+
+                <!-- Jobs Feed -->
+                <div class="jobs-feed">
+                    <div class="feed-header">
+                        <span id="job-count-indicator">Showing all jobs</span>
+                    </div>
+                    <div class="jobs-list" id="all-jobs-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEEKER DASHBOARD VIEW -->
+        <section id="seeker-dashboard-view" class="view hidden dashboard">
+            <div class="dashboard-header">
+                <div class="dashboard-user">
+                    <div class="avatar" id="seeker-avatar">JD</div>
+                    <div class="user-info">
+                        <h1 id="seeker-name">John Doe</h1>
+                        <p id="seeker-title">Software Engineer</p>
+                    </div>
+                </div>
+                <button class="btn btn-outline"><i class="ph ph-pencil-simple"></i> Edit Profile</button>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3>Resume</h3>
+                    <div class="upload-area" id="resume-upload"
+                        onclick="document.getElementById('resume-file').click()">
+                        <i class="ph ph-upload-simple"></i>
+                        <p>Click to upload your resume (PDF only)</p>
+                        <span class="file-name" id="uploaded-file-name">No file selected</span>
+                        <input type="file" id="resume-file" accept=".pdf" class="hidden"
+                            onchange="app.handleResumeUpload(event)">
+                    </div>
+                </div>
+
+                <div class="dashboard-card full-width">
+                    <h3>My Applications</h3>
+                    <div class="applications-list" id="applied-jobs-list">
+                        <!-- Populated by JS -->
+                        <p class="empty-state">You haven't applied to any jobs yet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EMPLOYER DASHBOARD VIEW -->
+        <section id="employer-dashboard-view" class="view hidden dashboard">
+            <div class="dashboard-header">
+                <div>
+                    <h1>Employer Portal</h1>
+                    <p>Manage your job postings and applicants</p>
+                </div>
+                <button class="btn btn-primary" onclick="app.openModal('post-job-modal')"><i class="ph ph-plus"></i>
+                    Post New Job</button>
+            </div>
+
+            <div class="dashboard-card full-width">
+                <h3>Your active listings</h3>
+                <div class="employer-jobs-list" id="employer-jobs-list">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <i class="ph-fill ph-briefcase"></i>
+                    Job<span>Vista</span>
+                </div>
+                <p>Connecting the best talent with world-class companies.</p>
+            </div>
+            <div class="footer-links">
+                <div class="link-group">
+                    <h4>Candidates</h4>
+                    <a href="#">Browse Jobs</a>
+                    <a href="#">Browse Companies</a>
+                    <a href="#">Salary Calculator</a>
+                </div>
+                <div class="link-group">
+                    <h4>Employers</h4>
+                    <a href="#">Post a Job</a>
+                    <a href="#">Pricing</a>
+                    <a href="#">Resources</a>
+                </div>
+                <div class="link-group">
+                    <h4>About</h4>
+                    <a href="#">About Us</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 JobVista. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+
+    <!-- Seeker Login Modal -->
+    <div class="modal-overlay" id="login-modal">
+        <div class="modal">
+            <button class="modal-close" onclick="app.closeModal('login-modal')"><i class="ph ph-x"></i></button>
+            <div class="modal-header">
+                <h2>Welcome Back</h2>
+                <p>Log in to apply for jobs and track your applications</p>
+            </div>
+            <form id="login-form" onsubmit="event.preventDefault(); app.login('seeker')">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" required placeholder="name@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Log In</button>
+            </form>
+            <p class="modal-footer-text">Don't have an account? <a href="#"
+                    onclick="app.closeModal('login-modal'); app.openModal('register-modal')">Sign up</a></p>
+        </div>
+    </div>
+
+    <!-- Seeker Register Modal -->
+    <div class="modal-overlay" id="register-modal">
+        <div class="modal">
+            <button class="modal-close" onclick="app.closeModal('register-modal')"><i class="ph ph-x"></i></button>
+            <div class="modal-header">
+                <h2>Create an Account</h2>
+                <p>Join thousands of professionals finding their dream jobs</p>
+            </div>
+            <form id="register-form" onsubmit="event.preventDefault(); app.login('seeker')">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" required placeholder="name@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Sign Up</button>
+            </form>
+            <p class="modal-footer-text">Already have an account? <a href="#"
+                    onclick="app.closeModal('register-modal'); app.openModal('login-modal')">Log in</a></p>
+        </div>
+    </div>
+
+    <!-- Employer Login Modal -->
+    <div class="modal-overlay" id="employer-login-modal">
+        <div class="modal">
+            <button class="modal-close" onclick="app.closeModal('employer-login-modal')"><i
+                    class="ph ph-x"></i></button>
+            <div class="modal-header">
+                <h2>Employer Portal</h2>
+                <p>Log in to post jobs and find great talent</p>
+            </div>
+            <form id="employer-login-form" onsubmit="event.preventDefault(); app.login('employer')">
+                <div class="form-group">
+                    <label>Company Email</label>
+                    <input type="email" required placeholder="hr@company.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-employer btn-full">Access Employer Dashboard</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Post Job Modal -->
+    <div class="modal-overlay" id="post-job-modal">
+        <div class="modal modal-lg">
+            <button class="modal-close" onclick="app.closeModal('post-job-modal')"><i class="ph ph-x"></i></button>
+            <div class="modal-header">
+                <h2>Post a New Job</h2>
+                <p>Fill out the details below to publish your opening</p>
+            </div>
+            <form id="post-job-form" onsubmit="event.preventDefault(); app.postJob()">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Job Title</label>
+                        <input type="text" id="post-job-title" required placeholder="e.g. Senior Frontend Engineer">
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" id="post-job-location" required placeholder="e.g. New York, NY (or Remote)">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Job Type</label>
+                        <select id="post-job-type" required>
+                            <option value="Full-time">Full-time</option>
+                            <option value="Part-time">Part-time</option>
+                            <option value="Contract">Contract</option>
+                            <option value="Remote">Remote</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Experience Level</label>
+                        <select id="post-job-exp" required>
+                            <option value="Entry Level">Entry Level</option>
+                            <option value="Mid Level">Mid Level</option>
+                            <option value="Senior Level">Senior Level</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Salary Range (Optional)</label>
+                        <input type="text" id="post-job-salary" placeholder="e.g. ₹12L - ₹15L">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Job Description</label>
+                    <textarea id="post-job-desc" rows="4" required
+                        placeholder="Describe the role, responsibilities, and requirements..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Publish Job Listing</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Application Success Modal -->
+    <div class="modal-overlay" id="success-modal">
+        <div class="modal modal-success">
+            <button class="modal-close" onclick="app.closeModal('success-modal')"><i class="ph ph-x"></i></button>
+            <div class="success-icon">
+                <i class="ph-fill ph-check-circle"></i>
+            </div>
+            <h2>Application Submitted!</h2>
+            <p>Your application has been successfully sent to the employer. You will also receive an email confirmation
+                shortly.</p>
+            <button class="btn btn-primary" onclick="app.closeModal('success-modal')">Continue Browsing</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
